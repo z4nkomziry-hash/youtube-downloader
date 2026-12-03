@@ -6,9 +6,9 @@
 
 ## چۆن کاردەکات لە Vercel
 
-- کۆدی Flask لە `api/index.py` ـەوە کاردەکات (لە ڕێگەی `vercel.json`).
+- کۆدی Flask لە `app.py` (ڕیشەی پڕۆژەکە) ـەوە کاردەکات — Vercel بە شێوەی خۆکار (zero-config) دەیناسێتەوە، بەبێ پێویستی بە `vercel.json`.
 - ڕێکخستنەکان لە **Environment Variables** ـەوە دەخوێنرێنەوە (نەک config.json).
-- داواکارییەکان لە **Vercel KV** هەڵدەگیرێن (چونکە فایل لە serverless دا نامێنێتەوە).
+- داواکارییەکان لە **Vercel KV / Upstash Redis** هەڵدەگیرێن (چونکە فایل لە serverless دا نامێنێتەوە).
 
 ---
 
