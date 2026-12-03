@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.payment') }}{% endblock %}
+{% block content %}
+{% set sel_plan = request.args.get('plan', 'monthly') %}
+<section class="pricing-head">
+  <h1>{{ t('payment.title') }}</h1>
+</section>
+
+{% if success %}
+<div class="success-box">{{ t('payment.success') }}</div>
+{% endif %}
+
+<div class="steps">
+  <div class="step"><span>1</span>{{ t('payment.step1') }}</div>
+  <div class="step"><span>2</span>{{ t('payment.step2') }}</div>
+  <div class="step"><span>3</span>{{ t('payment.step3') }}</div>
+</div>
+
+<form class="pay-form" method="post">
+  <h3>{{ t('payment.step1') }}</h3>
+  <label class="plan-option">
+    <input type="radio" name="plan" value="monthly" {{ 'checked' if sel_plan == 'monthly' else '' }}>
+    <span>{{ t('pricing.monthly.name') }}</span>
+    <strong>{{ cfg.prices.monthly }} $</strong>
+  </label>
+  <label class="plan-option">
+    <input type="radio" name="plan" value="yearly" {{ 'checked' if sel_plan == 'yearly' else '' }}>
+    <span>{{ t('pricing.yearly.name') }}</span>
+    <strong>{{ cfg.prices.yearly }} $</strong>
+  </label>
+
+  <h3>{{ t('payment.step2') }} — {{ t('payment.methods') }}</h3>
+  <p class="muted">{{ t('payment.sendto') }}</p>
+  <ul class="pay-methods">
+    <li><span class="method-name">FastPay</span> <code>{{ cfg.payment.fastpay }}</code></li>
+    <li><span class="method-name">FIB</span> <code>{{ cfg.payment.fib }}</code></li>
+    <li><span class="method-name">Super Qi</span> <code>{{ cfg.payment.superqi }}</code></li>
+  </ul>
+
+  <h3>{{ t('payment.step3') }}</h3>
+  <p class="muted">{{ t('payment.note') }}</p>
+  <label>{{ t('payment.form.name') }}
+    <input type="text" name="name" required>
+  </label>
+  <label>{{ t('payment.form.phone') }}
+    <input type="text" name="phone" required>
+  </label>
+  <label>{{ t('payment.form.method') }}
+    <select name="method" required>
+      <option value="fastpay">FastPay</option>
+      <option value="fib">FIB</option>
+      <option value="superqi">Super Qi</option>
+    </select>
+  </label>
+  <label>{{ t('payment.form.txn') }}
+    <input type="text" name="txn">
+  </label>
+  <button type="submit" class="btn btn-primary">{{ t('payment.form.submit') }}</button>
+</form>
+{% endblock %}

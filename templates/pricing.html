@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.pricing') }}{% endblock %}
+{% block content %}
+<section class="pricing-head">
+  <h1>{{ t('pricing.title') }}</h1>
+  <p class="subtitle">{{ t('pricing.subtitle') }}</p>
+</section>
+
+<div class="pricing-grid">
+  <!-- Free -->
+  <div class="price-card">
+    <h3>{{ t('pricing.free.name') }}</h3>
+    <div class="price">{{ t('pricing.free.price') }}</div>
+    <div class="per">{{ t('pricing.free.desc') }}</div>
+    <ul>
+      <li>{{ t('pricing.free.f1') }}</li>
+      <li>{{ t('pricing.free.f2') }}</li>
+      <li>{{ t('pricing.free.f3') }}</li>
+    </ul>
+    <a class="btn btn-ghost" href="{{ url_for('download') }}">{{ t('pricing.free.cta') }}</a>
+  </div>
+
+  <!-- Monthly -->
+  <div class="price-card">
+    <h3>{{ t('pricing.monthly.name') }}</h3>
+    <div class="price">{{ t('pricing.monthly.price') }}<span class="per">{{ t('pricing.monthly.per') }}</span></div>
+    <ul>
+      <li>{{ t('pricing.monthly.f1') }}</li>
+      <li>{{ t('pricing.monthly.f2') }}</li>
+      <li>{{ t('pricing.monthly.f3') }}</li>
+      <li>{{ t('pricing.monthly.f4') }}</li>
+      <li>{{ t('pricing.monthly.f5') }}</li>
+    </ul>
+    <a class="btn btn-primary" href="{{ url_for('payment') }}?plan=monthly">{{ t('pricing.monthly.cta') }}</a>
+  </div>
+
+  <!-- Yearly -->
+  <div class="price-card featured">
+    <span class="badge">{{ t('pricing.yearly.badge') }}</span>
+    <h3>{{ t('pricing.yearly.name') }}</h3>
+    <div class="price">{{ t('pricing.yearly.price') }}<span class="per">{{ t('pricing.yearly.per') }}</span></div>
+    <ul>
+      <li>{{ t('pricing.yearly.f1') }}</li>
+      <li>{{ t('pricing.yearly.f2') }}</li>
+    </ul>
+    <a class="btn btn-primary" href="{{ url_for('payment') }}?plan=yearly">{{ t('pricing.yearly.cta') }}</a>
+  </div>
+</div>
+{% endblock %}

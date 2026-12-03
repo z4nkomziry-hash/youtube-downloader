@@ -1,0 +1,7 @@
+config.json
+data/
+__pycache__/
+*.pyc
+README.md
+README_SELLER.md
+VERCEL_DEPLOY.md

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.download') }}{% endblock %}
+{% block content %}
+<section class="pricing-head">
+  <h1>{{ t('download.title') }}</h1>
+</section>
+
+<div class="steps">
+  <div class="step"><span>1</span>{{ t('download.step1') }}</div>
+  <div class="step"><span>2</span>{{ t('download.step2') }}</div>
+  <div class="step"><span>3</span>{{ t('download.step3') }}</div>
+</div>
+
+<div class="download-cta">
+  <a class="btn btn-primary btn-big" href="{{ url_for('get_app') }}">{{ t('download.cta') }}</a>
+  <p class="muted">Windows 10/11 · {{ cfg.app_name }}</p>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.admin') }}{% endblock %}
+{% block content %}
+<section class="pricing-head">
+  <h1>{{ t('admin.title') }}</h1>
+  <a class="btn btn-ghost" href="{{ url_for('admin_logout') }}">Logout</a>
+</section>
+
+<div class="card">
+  <h3>{{ t('admin.gen') }}</h3>
+  <form method="post" action="{{ url_for('admin_gen') }}" class="inline-form">
+    <select name="plan">
+      <option value="monthly">Monthly</option>
+      <option value="yearly">Yearly</option>
+    </select>
+    <input type="number" name="count" value="1" min="1" max="50" style="width:80px">
+    <button class="btn btn-primary">{{ t('admin.gen.btn') }}</button>
+  </form>
+  {% if keys %}
+  <div class="keys">
+    <p>{{ t('admin.keys') }}</p>
+    {% for k in keys %}<code class="key">{{ k }}</code>{% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>{{ t('admin.orders') }}</h3>
+  {% if orders %}
+  <div class="table-wrap">
+  <table>
+    <tr>
+      <th>{{ t('admin.col.name') }}</th>
+      <th>{{ t('admin.col.phone') }}</th>
+      <th>{{ t('admin.gen.plan') }}</th>
+      <th>{{ t('admin.col.method') }}</th>
+      <th>{{ t('admin.col.txn') }}</th>
+      <th>{{ t('admin.col.date') }}</th>
+      <th>{{ t('admin.col.status') }}</th>
+      <th></th>
+    </tr>
+    {% for o in orders %}
+    <tr>
+      <td>{{ o.name }}</td>
+      <td>{{ o.phone }}</td>
+      <td>{{ o.plan }}</td>
+      <td>{{ o.method }}</td>
+      <td>{{ o.txn }}</td>
+      <td>{{ o.created_at | dt }}</td>
+      <td>{{ t('admin.status.sent') if o.status == 'sent' else t('admin.status.pending') }}</td>
+      <td>
+        {% if o.status != 'sent' %}
+        <form method="post" action="{{ url_for('admin_mark') }}" class="inline-form">
+          <input type="hidden" name="id" value="{{ o.id }}">
+          <input type="text" name="key" placeholder="Key" style="width:220px">
+          <button class="btn btn-small">{{ t('admin.status.sent') }}</button>
+        </form>
+        {% else %}
+          <code class="key">{{ o.key }}</code>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  </div>
+  {% else %}
+  <p class="muted">{{ t('admin.empty') }}</p>
+  {% endif %}
+</div>
+{% endblock %}

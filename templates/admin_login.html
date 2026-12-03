@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.admin') }}{% endblock %}
+{% block content %}
+<section class="pricing-head">
+  <h1>{{ t('admin.title') }}</h1>
+</section>
+<form class="pay-form" method="post" style="max-width:360px;margin:0 auto;">
+  {% if error %}<p class="error">Wrong password</p>{% endif %}
+  <label>{{ t('admin.login') }}
+    <input type="password" name="password" required>
+  </label>
+  <button class="btn btn-primary">{{ t('admin.login.btn') }}</button>
+</form>
+{% endblock %}

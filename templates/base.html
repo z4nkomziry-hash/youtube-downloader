@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if lang in ['ar','ckb','kmr'] else 'ltr' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ t('hero.title') }}{% endblock %} — {{ cfg.app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="{{ url_for('index') }}">⬇ {{ cfg.app_name }}</a>
+      <nav class="nav-links">
+        <a href="{{ url_for('index') }}">{{ t('nav.home') }}</a>
+        <a href="{{ url_for('pricing') }}">{{ t('nav.pricing') }}</a>
+        <a href="{{ url_for('payment') }}">{{ t('nav.payment') }}</a>
+        <a href="{{ url_for('download') }}">{{ t('nav.download') }}</a>
+        <a href="{{ url_for('faq') }}">{{ t('nav.faq') }}</a>
+      </nav>
+      <div class="lang-switcher">
+        {% for code, name in LANGS %}
+          <a href="{{ url_lang(code) }}" class="lang {{ 'active' if code == lang else '' }}">{{ name }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p>{{ cfg.app_name }} — {{ t('footer.made') }}</p>
+    <p>© {{ now_year }} — {{ t('footer.rights') }}</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

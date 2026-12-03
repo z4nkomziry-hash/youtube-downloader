@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.faq') }}{% endblock %}
+{% block content %}
+<section class="pricing-head">
+  <h1>{{ t('faq.title') }}</h1>
+</section>
+
+<div class="faq">
+  <details class="faq-item">
+    <summary>{{ t('faq.q1') }}</summary>
+    <p>{{ t('faq.a1') }}</p>
+  </details>
+  <details class="faq-item">
+    <summary>{{ t('faq.q2') }}</summary>
+    <p>{{ t('faq.a2') }}</p>
+  </details>
+  <details class="faq-item">
+    <summary>{{ t('faq.q3') }}</summary>
+    <p>{{ t('faq.a3') }}</p>
+  </details>
+  <details class="faq-item">
+    <summary>{{ t('faq.q4') }}</summary>
+    <p>{{ t('faq.a4') }}</p>
+  </details>
+</div>
+{% endblock %}
