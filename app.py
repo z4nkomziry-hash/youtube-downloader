@@ -63,12 +63,13 @@ def _dt(ts):
 
 @app.route("/get")
 def get_app():
-    files = ["youtube_downloader.py", "youtube_gui.py", "license.py",
-             "requirements.txt", "Start_GUI.bat"]
+    files = ["youtube_downloader.py", "youtube_gui.py", "license.py", "Start_GUI.bat"]
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(BASE_DIR / f, arcname=f)
+        # Minimal requirements for the desktop app only (no server deps).
+        z.writestr("requirements.txt", "yt-dlp>=2024.4.9\n")
         # Ship config without the admin password (seller-only).
         app_cfg = dict(cfg)
         app_cfg["admin_password"] = ""
