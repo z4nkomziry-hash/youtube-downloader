@@ -79,6 +79,18 @@ def find_ffmpeg(explicit=None):
     if found:
         return str(Path(found).parent)
 
+    # Frozen (PyInstaller): look next to the exe and inside the bundle.
+    if getattr(sys, "frozen", False):
+        bundle_dirs = []
+        if hasattr(sys, "_MEIPASS"):
+            bundle_dirs.append(Path(sys._MEIPASS))
+        bundle_dirs.append(Path(sys.executable).parent)
+        for d in bundle_dirs:
+            for rel in ("ffmpeg.exe", "bin/ffmpeg.exe"):
+                p = d / rel
+                if p.exists():
+                    return str(p.parent)
+
     home = Path.home()
     candidates = [
         home / "AppData/Local/Microsoft/WinGet/Links/ffmpeg.exe",
@@ -104,6 +116,17 @@ def find_deno(explicit=None):
     found = shutil.which("deno")
     if found:
         return found
+
+    # Frozen (PyInstaller): look next to the exe and inside the bundle.
+    if getattr(sys, "frozen", False):
+        bundle_dirs = []
+        if hasattr(sys, "_MEIPASS"):
+            bundle_dirs.append(Path(sys._MEIPASS))
+        bundle_dirs.append(Path(sys.executable).parent)
+        for d in bundle_dirs:
+            p = d / "deno.exe"
+            if p.exists():
+                return str(p)
 
     home = Path.home()
     candidates = [

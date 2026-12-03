@@ -20,13 +20,39 @@ import argparse
 import hashlib
 import hmac
 import json
+import os
 import secrets
+import sys
 import time
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = BASE_DIR / "config.json"
-DATA_DIR = BASE_DIR / "data"
+
+
+def _data_dir():
+    """Persistent writable dir for license/usage files (with fallbacks)."""
+    if getattr(sys, "frozen", False):
+        candidates = []
+        for env in ("LOCALAPPDATA", "APPDATA"):
+            val = os.environ.get(env)
+            if val:
+                candidates.append(Path(val) / "YouTubeDownloader")
+        candidates.append(Path(sys.executable).parent / "data")
+        candidates.append(Path.home() / ".youtube_downloader")
+    else:
+        candidates = [BASE_DIR / "data"]
+
+    for base in candidates:
+        try:
+            base.mkdir(parents=True, exist_ok=True)
+            return base
+        except OSError:
+            continue
+    return BASE_DIR / "data"
+
+
+DATA_DIR = _data_dir()
 LICENSE_FILE = DATA_DIR / "license.json"
 USAGE_FILE = DATA_DIR / "usage.json"
 

@@ -3,5 +3,12 @@ __pycache__/
 config.json
 data/
 downloads/
+dist/
+build/
+_build/
+_build_exe.py
+_debug_build.py
+*.spec
+YouTubeDownloader.zip
 .vercel/
 node_modules/
